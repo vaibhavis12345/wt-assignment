@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-container">
+    <h2>Edit Profile</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <label>Name:</label>
+        <input type="text" name="name" value="{{ user.name }}" required>
+        
+        <label>Email ID:</label>
+        <input type="email" name="email" value="{{ user.email }}" required>
+        
+        <label>New Password (leave blank to keep current):</label>
+        <input type="password" name="password">
+        
+        <label>Confirm Password:</label>
+        <input type="password" name="confirm_password">
+        
+        <label>Gender:</label>
+        <select name="gender">
+            <option value="">Select</option>
+            <option value="Male" {% if user.gender == 'Male' %}selected{% endif %}>Male</option>
+            <option value="Female" {% if user.gender == 'Female' %}selected{% endif %}>Female</option>
+            <option value="Other" {% if user.gender == 'Other' %}selected{% endif %}>Other</option>
+        </select>
+        
+        <label>Date of Birth:</label>
+        <input type="date" name="dob" value="{{ user.dob }}">
+        
+        <label>Country:</label>
+        <input list="country" name="country" value="{{ user.country }}">
+        <datalist id="country">
+            {% for country in countries %}
+            <option value="{{ country }}">
+            {% endfor %}
+        </datalist>
+        
+        <label>Interests:</label>
+        <div>
+            {% for interest in interests %}
+            <input type="checkbox" name="interests" value="{{ interest }}" {% if interest in (user.interests or '') %}checked{% endif %}>{{ interest }}
+            {% endfor %}
+        </div>
+        
+        <label>Bio:</label>
+        <textarea name="bio">{{ user.bio }}</textarea>
+
+        <label>Photo (optional):</label>
+        <input type="file" name="photo" accept="image/*">
+        {% if user.photo %}
+          <div style="margin-top:10px;">
+            <img src="{{ url_for('static', filename=user.photo) }}" alt="current photo" style="width:100px;height:100px;object-fit:cover;border-radius:8px;">
+          </div>
+        {% endif %}
+        
+        <button type="submit">Save Changes</button>
+    </form>
+    <div>
+        Back to <a href="{{ url_for('resume') }}">Resume</a>
+    </div>
+</div>
+{% endblock %}

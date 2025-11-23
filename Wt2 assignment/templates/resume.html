@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="resume-container">
+    <a class="logout-btn" href="{{ url_for('logout') }}">Logout</a>
+    <a class="edit-btn" href="{{ url_for('edit_profile') }}" style="position:absolute; top:12px; right:90px; background:#4a90e2; color:#fff; padding:7px 14px; border-radius:5px; text-decoration:none; font-weight:600;">Edit</a>
+
+    <div class="resume-header">
+      <div class="profile">
+        <div class="profile-pic">
+          {% if user.photo %}
+            <img src="{{ url_for('static', filename=user.photo) }}" alt="{{ user.name }}'s photo">
+          {% else %}
+            <img src="{{ url_for('static', filename='default-avatar.svg') }}" alt="Default avatar">
+          {% endif %}
+        </div>
+        <div class="profile-info">
+          <h2 class="name">{{ user.name }}</h2>
+          <div class="subline">{{ user.country or 'Location not set' }} &middot; {{ user.gender or 'N/A' }}</div>
+          <div class="contact-list">
+            <a href="mailto:{{ user.email }}">{{ user.email }}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resume-body">
+      <section class="section">
+        <h3 class="section-heading">About</h3>
+        <p class="bio">{{ user.bio or 'No bio provided.' }}</p>
+      </section>
+
+      <section class="section">
+        <h3 class="section-heading">Interests</h3>
+        {% if interests_list %}
+          <div class="badges">
+            {% for i in interests_list %}
+              <span class="badge">{{ i }}</span>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="muted">No interests listed.</p>
+        {% endif %}
+      </section>
+
+      <section class="section">
+        <h3 class="section-heading">Personal Details</h3>
+        <ul class="details-list">
+          <li><strong>DOB:</strong> {{ user.dob or 'N/A' }}</li>
+          <li><strong>Country:</strong> {{ user.country or 'N/A' }}</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+{% endblock %}

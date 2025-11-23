@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-image-container">
+    <img src="{{ url_for('static', filename='background.avif') }}" alt="Background" class="bg-image">
+    <div class="info-overlay">
+        <h1>Welcome to ProfilePro Builder</h1>
+        <p>Your one-stop solution for online registration and resume building.</p>
+    </div>
+</div>
+{% endblock %}

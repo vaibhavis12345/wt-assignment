@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MySite</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo-and-name">
+            <img src="{{ url_for('static', filename='logo1.jpg') }}" alt="Logo" class="logo"/>
+            <a class="sitename" href="{{ url_for('index') }}">ProfilePro Builder</a>
+        </div>
+        <nav>
+            <a href="{{ url_for('register') }}">Register</a>
+            <a href="{{ url_for('login') }}">Sign In</a>
+        </nav>
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <footer>
+        <div class="footer-left">
+            Email: profileprobuilder@gmail.com
+            <br>
+            Phone: +91 9876543210
+            <br>
+            Instagram: @profileprobuilder
+            <br>
+        </div>
+        <div class="footer-right">
+          &copy; 2024 ProfilePro Builder. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>
